@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Olimpo Player ⚡ RPG Maker no celular</title>
+<meta name="description" content="Olimpo Player — o emulador de RPG Maker XP para celular. Entre no servidor oficial do Discord!"/>
+<meta property="og:title" content="Olimpo Player ⚡"/>
+<meta property="og:description" content="O emulador de RPG Maker XP para celular. Junte-se ao Olimpo no Discord!"/>
+<meta name="theme-color" content="#0a1030"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Philosopher:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100svh;font-family:'Philosopher',serif;color:#f3ecd8;overflow-x:hidden;
+background:linear-gradient(180deg,#04061a 0%,#0d1440 40%,#233a8c 75%,#4d63b8 100%)}
+.stars,.stars2{position:fixed;inset:0;pointer-events:none;background-repeat:repeat}
+.stars{background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent);background-size:220px 220px;animation:twinkle 4s ease-in-out infinite alternate}
+.stars2{background-image:radial-gradient(1px 1px at 50px 80px,#cfe0ff,transparent),radial-gradient(2px 2px at 180px 150px,#fff,transparent);background-size:300px 300px;opacity:.6;animation:twinkle 6s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.cloud{position:fixed;border-radius:50%;filter:blur(22px);pointer-events:none;
+background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));animation:drift linear infinite}
+.c1{width:340px;height:110px;bottom:6%;left:-10%;animation-duration:55s}
+.c2{width:420px;height:130px;bottom:14%;left:30%;opacity:.8;animation-duration:75s;animation-delay:-30s}
+.c3{width:300px;height:100px;bottom:2%;left:60%;opacity:.9;animation-duration:65s;animation-delay:-15s}
+@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}
+.floor{position:fixed;left:0;right:0;bottom:-60px;height:150px;filter:blur(14px);pointer-events:none;
+background:radial-gradient(60% 100% at 50% 100%,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5;animation:flash 9s infinite}
+@keyframes flash{0%,91%,94%,100%{opacity:0}92%{opacity:.28}93%{opacity:.05}95%{opacity:.15}96%{opacity:0}}
+.column{display:none}
+@media(min-width:820px){
+.column{display:block;position:fixed;top:0;bottom:0;width:64px;z-index:1;opacity:.28;
+background:repeating-linear-gradient(90deg,#e8e4d8 0 9px,#bdb8a8 9px 13px)}
+.column::before,.column::after{content:"";position:absolute;left:-10px;right:-10px;height:26px;background:linear-gradient(#f0ece0,#c9c4b4)}
+.column::before{top:0}.column::after{bottom:0}
+.col-l{left:26px}.col-r{right:26px}}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;text-align:center;padding:clamp(48px,10vh,90px) 20px 30px}
+.temple{font-size:60px;filter:drop-shadow(0 0 18px rgba(240,199,94,.55));animation:rise .8s ease both}
+h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.6rem,11vw,4.6rem);letter-spacing:.06em;line-height:1.05;margin-top:10px;
+background:linear-gradient(180deg,#fff3c4,#f0c75e 55%,#b8860b);-webkit-background-clip:text;background-clip:text;
+-webkit-text-fill-color:transparent;color:#f0c75e;filter:drop-shadow(0 2px 14px rgba(240,199,94,.35));animation:rise .8s .1s ease both}
+h1 span{display:block;font-size:.42em;letter-spacing:.5em;font-weight:700;margin-top:6px;padding-left:.5em}
+.tagline{margin-top:14px;font-size:clamp(1.05rem,4.5vw,1.35rem);color:#e9e2cf;animation:rise .8s .2s ease both}
+.badge{display:inline-block;margin-top:14px;padding:7px 16px;border:1px solid rgba(240,199,94,.5);border-radius:999px;
+font-size:.9rem;color:#ffe9a8;background:rgba(240,199,94,.08);animation:rise .8s .3s ease both}
+.meander{height:16px;width:min(340px,80%);margin:22px auto;animation:rise .8s .35s ease both;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 14 H22 V2 H6 V10 H14 V6' fill='none' stroke='%23d9b45b' stroke-width='2'/%3E%3C/svg%3E") repeat-x center}
+.cta{display:inline-block;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.05rem,4.5vw,1.25rem);color:#2a1c05;
+text-decoration:none;padding:17px 30px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#f0c75e 45%,#c9962e);
+box-shadow:0 0 28px rgba(240,199,94,.5),inset 0 1px 0 rgba(255,255,255,.6);
+animation:rise .8s .4s ease both,pulse 2.6s 1s ease-in-out infinite;transition:transform .15s}
+.cta:active{transform:scale(.96)}
+@keyframes pulse{0%,100%{box-shadow:0 0 22px rgba(240,199,94,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+50%{box-shadow:0 0 44px rgba(240,199,94,.85),inset 0 1px 0 rgba(255,255,255,.6)}}
+.note{margin-top:12px;font-size:.95rem;color:#cfd6ee;animation:rise .8s .5s ease both}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:38px 0 8px;text-align:left}
+.card{background:rgba(10,16,48,.55);border:1px solid rgba(240,199,94,.35);border-radius:16px;padding:18px;
+backdrop-filter:blur(6px);animation:rise .8s .55s ease both}
+.card h3{font-family:'Cinzel',serif;color:#f0c75e;font-size:1.05rem;margin-bottom:8px}
+.card p{font-size:.98rem;line-height:1.5;color:#e6e0cd}
+.cta2{margin-top:26px}
+footer{position:relative;z-index:2;text-align:center;padding:26px 16px 34px;font-size:.9rem;color:#c9cfe8;opacity:.85}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="stars2"></div>
+<div class="column col-l"></div><div class="column col-r"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="floor"></div>
+<div class="flash"></div>
+<main>
+  <div class="temple">🏛️</div>
+  <h1>OLIMPO<span>PLAYER</span></h1>
+  <p class="tagline">O emulador de RPG Maker XP para celular</p>
+  <div class="badge">🚧 Em desenvolvimento — acompanhe no Discord</div>
+  <div class="meander"></div>
+  <a class="cta" href="https://discord.gg/GtWQTUW7Jy" target="_blank" rel="noopener">⚡ Entrar no Olimpo — Discord</a>
+  <p class="note">Servidor oficial Olimpo Player OFC • vídeos, lives, jogos e suporte</p>
+  <section class="cards">
+    <div class="card"><h3>📱 Feito para celular</h3><p>Seus RPGs favoritos direto do bolso, sem precisar de PC.</p></div>
+    <div class="card"><h3>🎮 Clássicos do RPG Maker XP</h3><p>A missão: rodar no celular os jogos criados na engine clássica.</p></div>
+    <div class="card"><h3>⚡ Leve e rápido</h3><p>Desempenho pensado para aparelhos modestos, com foco em fluidez.</p></div>
+    <div class="card"><h3>🏛️ A melhor galera do Olimpo</h3><p>Vídeos, lives, sugestões e novidades em primeira mão no Discord.</p></div>
+  </section>
+  <a class="cta cta2" href="https://discord.gg/GtWQTUW7Jy" target="_blank" rel="noopener">🏛️ Fazer parte da comunidade</a>
+</main>
+<footer>© 2026 Olimpo Player · Forjado no Olimpo ⚡</footer>
+</body>
+</html>
